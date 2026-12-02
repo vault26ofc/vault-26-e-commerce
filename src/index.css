@@ -106,6 +106,14 @@
   ::-webkit-scrollbar-thumb:hover {
     @apply bg-black/20;
   }
+
+  /* Storefront: no page scrollbar, so the fixed red header reaches the right edge (useHidePageScrollbar). */
+  html.store-no-scrollbar {
+    scrollbar-width: none;
+  }
+  html.store-no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @layer utilities {

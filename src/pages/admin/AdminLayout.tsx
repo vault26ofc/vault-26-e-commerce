@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import AdminNotifications from '@/components/admin/AdminNotifications';
+import { LOGO_URL } from '@/lib/brand';
 
 const NAV = [
   { to: '/admin', icon: LayoutDashboard, label: 'Dashboard', end: true },
@@ -27,8 +28,6 @@ const NAV = [
   { to: '/admin/community', icon: Users2, label: 'Community' },
   { to: '/admin/influencer-picks', icon: Star, label: 'Influencer Picks' },
 ];
-
-const LOGO_URL = "https://res.cloudinary.com/dsqeawg67/image/upload/v1776861404/WhatsApp_Image_2026-04-21_at_23.40.39-removebg-preview_1_ztvyke.png";
 
 export default function AdminLayout() {
   const { user, isAdmin, loading } = useAuth();

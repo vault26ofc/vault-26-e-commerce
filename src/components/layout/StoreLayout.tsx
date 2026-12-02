@@ -7,8 +7,10 @@ import AnnouncementBar from '@/components/cms/AnnouncementBar';
 import { Outlet, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useEffect } from 'react';
+import { useHidePageScrollbar } from '@/hooks/useHidePageScrollbar';
 
 export default function StoreLayout() {
+  useHidePageScrollbar();
   const loc = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [loc.pathname]);
   return (

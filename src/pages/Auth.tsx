@@ -5,8 +5,7 @@ import { toast } from 'sonner';
 import { useSEO } from '@/lib/useSEO';
 import { motion } from 'framer-motion';
 import { Mail, Lock, User as UserIcon, Phone, Eye, EyeOff } from 'lucide-react';
-
-const LOGO_URL = "https://res.cloudinary.com/dsqeawg67/image/upload/v1776861404/WhatsApp_Image_2026-04-21_at_23.40.39-removebg-preview_1_ztvyke.png";
+import { LOGO_URL } from '@/lib/brand';
 
 const SITE_URL = import.meta.env.PROD ? 'https://vault26.co.in' : window.location.origin;
 
