@@ -96,7 +96,7 @@ export default function PhotoShuffleSection({ section }: { section?: CMSSection 
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] group-hover:scale-[1.04]"
             />
           )}
-          <div className="absolute inset-x-0 bottom-0 p-5 md:p-8 pb-[clamp(56px,7vw,100px)] flex items-end justify-between gap-4">
+          <div className="absolute inset-x-0 bottom-0 px-5 pt-5 md:px-8 md:pt-8 pb-[clamp(56px,7vw,100px)] flex items-end justify-between gap-4">
             {cfg.panel_title && <span className="bg-[#BB0006] text-white font-display font-[800] uppercase text-[30px] md:text-[44px] leading-[0.95] px-[0.14em] pt-[0.1em]">
               {cfg.panel_title}
             </span>}

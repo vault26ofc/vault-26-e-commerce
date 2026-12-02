@@ -7,7 +7,7 @@ import type { CMSSection, CategoryGridConfig, CategoryItem } from '../types';
 import { Num, Wrap } from '@/components/polka/Polka';
 import { cn } from '@/lib/utils';
 import { resolveHref, type LinkValue } from '@/lib/links';
-import { Media, MotionMedia } from '@/components/shared/Media';
+import { Media } from '@/components/shared/Media';
 
 export interface NorseCategoryItem extends CategoryItem {
   seasonTag?: string;
@@ -18,8 +18,8 @@ export interface NorseCategoryItem extends CategoryItem {
 type Row = { key: string; title: string; subtitle?: string; image: string; href: string };
 
 /*
- * Polka “Библиотека” block: oversized ink title with two floating product
- * tiles, then a numbered category list whose open row turns Editor's Red.
+ * Polka “Библиотека” block: oversized ink title, then a numbered category
+ * list whose open row turns Editor's Red.
  */
 export default function CategoryGridSection({ section }: { section?: CMSSection }) {
   const cfg = (section?.config || {}) as CategoryGridConfig & {
@@ -68,43 +68,14 @@ export default function CategoryGridSection({ section }: { section?: CMSSection 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const floatA = rows[0]?.image;
-  const floatB = rows[1]?.image;
-
   return (
     <section className="bg-white py-14 md:py-24 overflow-hidden">
       <Wrap>
-        {/* Oversized title with floating tiles */}
+        {/* Oversized title */}
         <div className="relative">
           <h2 className="font-display font-[800] uppercase text-[#0F0F0F] leading-[0.82] text-center text-[clamp(64px,15.4vw,222px)] tracking-[-0.01em]">
             {cfg.heading}
           </h2>
-          {floatA && (
-            <MotionMedia
-              src={floatA}
-              alt=""
-              aria-hidden="true"
-              initial={{ y: 20, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true }}
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 0.8, y: { duration: 5, repeat: Infinity, ease: 'easeInOut' } }}
-              className="hidden md:block absolute left-[53%] -top-[6%] w-[9%] aspect-[3/4] object-cover shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
-            />
-          )}
-          {floatB && (
-            <MotionMedia
-              src={floatB}
-              alt=""
-              aria-hidden="true"
-              initial={{ y: 20, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true }}
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 0.8, delay: 0.15, y: { duration: 6, repeat: Infinity, ease: 'easeInOut' } }}
-              className="hidden md:block absolute right-[4%] top-[42%] w-[9%] aspect-[3/4] object-cover shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
-            />
-          )}
         </div>
 
         {/* Numbered accordion */}
