@@ -6,6 +6,9 @@ import type { CMSSection, BestSellersConfig } from '../types';
 import { useSectionProducts, toProductCard, PRODUCT_CARD_SELECT, type ProductPickConfig } from '../lib/sectionProducts';
 import { resolveHref, type LinkValue } from '@/lib/links';
 
+// Literal class names so Tailwind keeps them.
+const ROW3_COLS = ['col-start-1', 'col-start-2', 'col-start-3', 'col-start-4'];
+
 export default function BestSellersSection({ section }: { section: CMSSection }) {
   const cfg = section.config as BestSellersConfig & ProductPickConfig & { cta_link?: LinkValue };
   const { products } = useSectionProducts(cfg, async () => {
@@ -45,8 +48,9 @@ export default function BestSellersSection({ section }: { section: CMSSection })
           <p className="col-start-3 col-span-2 self-end font-sans text-[15px] leading-relaxed text-[#0F0F0F] max-w-[520px] pb-14">
             {blurb}
           </p>
-          {rest.slice(0, 3).map((p, i) => (
-            <div key={p.id} className={i === 0 ? 'col-start-1' : i === 1 ? 'col-start-3' : 'col-start-4'}>
+          {/* Row 3 fills all four columns — a skipped column read as a missing product. */}
+          {rest.slice(0, 4).map((p, i) => (
+            <div key={p.id} className={ROW3_COLS[i]}>
               <ProductCard p={p} />
             </div>
           ))}

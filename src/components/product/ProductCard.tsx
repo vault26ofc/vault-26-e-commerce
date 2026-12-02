@@ -23,8 +23,8 @@ export type ProductCardData = {
 };
 
 /**
- * Polka product card: margin-grey tile, outline heart top-right, name + price
- * below, red outlined basket button. `large` is the oversized feature tile used
+ * Polka product card: margin-grey tile, name + price below, outline heart beside the
+ * red outlined basket button. `large` is the oversized feature tile used
  * in Polka's asymmetric grids.
  */
 export default function ProductCard({ p, large = false }: { p: ProductCardData; large?: boolean }) {
@@ -88,17 +88,6 @@ export default function ProductCard({ p, large = false }: { p: ProductCardData; 
             {discountPercent !== null ? `-${discountPercent}%` : 'New'}
           </span>
         )}
-
-        <button
-          onClick={(e) => { e.preventDefault(); toggle(p.id); }}
-          className="absolute top-3 right-3 p-1 text-[#0F0F0F] hover:text-[#BB0006] transition-colors z-10"
-          aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
-        >
-          <Heart
-            strokeWidth={1.6}
-            className={cn('h-[18px] w-[18px]', wished && 'fill-[#BB0006] stroke-[#BB0006]')}
-          />
-        </button>
       </Link>
 
       <div className="flex items-start justify-between gap-3 pt-3">
@@ -106,7 +95,7 @@ export default function ProductCard({ p, large = false }: { p: ProductCardData; 
           <p className={cn('text-[#0F0F0F] leading-snug line-clamp-2', large ? 'text-[15px]' : 'text-[13px] md:text-[14px]')}>
             {p.name}
           </p>
-          <div className="flex items-baseline gap-2 mt-0.5">
+          <div className="flex flex-wrap items-baseline gap-x-2 mt-0.5">
             <span className={cn('font-bold', large ? 'text-[16px]' : 'text-[14px] md:text-[15px]', onSale ? 'text-[#BB0006]' : 'text-[#0F0F0F]')}>
               {inr(p.price)}
             </span>
@@ -115,13 +104,26 @@ export default function ProductCard({ p, large = false }: { p: ProductCardData; 
             )}
           </div>
         </Link>
-        <Link
-          to={`/products/${p.slug}`}
-          aria-label={`Choose size for ${p.name}`}
-          className="shrink-0 w-8 h-8 md:w-9 md:h-9 border border-[#BB0006] text-[#BB0006] flex items-center justify-center hover:bg-[#BB0006] hover:text-white transition-colors"
-        >
-          <ShoppingBasket strokeWidth={1.6} className="w-[18px] h-[18px]" />
-        </Link>
+        {/* Heart and basket sit together under the photo, so the heart is in the same place on every card. */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            onClick={() => toggle(p.id)}
+            className="w-8 h-8 md:w-9 md:h-9 flex items-center justify-center text-[#0F0F0F] hover:text-[#BB0006] transition-colors"
+            aria-label={wished ? 'Remove from wishlist' : 'Add to wishlist'}
+          >
+            <Heart
+              strokeWidth={1.6}
+              className={cn('h-[18px] w-[18px]', wished && 'fill-[#BB0006] stroke-[#BB0006]')}
+            />
+          </button>
+          <Link
+            to={`/products/${p.slug}`}
+            aria-label={`Choose size for ${p.name}`}
+            className="shrink-0 w-8 h-8 md:w-9 md:h-9 border border-[#BB0006] text-[#BB0006] flex items-center justify-center hover:bg-[#BB0006] hover:text-white transition-colors"
+          >
+            <ShoppingBasket strokeWidth={1.6} className="w-[18px] h-[18px]" />
+          </Link>
+        </div>
       </div>
     </motion.div>
   );
