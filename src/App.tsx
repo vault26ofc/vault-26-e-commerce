@@ -2,7 +2,7 @@ import { useState, useCallback, lazy, Suspense } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 // New route added: accessories
 import { motion, AnimatePresence } from "framer-motion";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -19,7 +19,6 @@ import Checkout from "@/pages/Checkout";
 import OrderSuccess from "@/pages/OrderSuccess";
 import Wishlist from "@/pages/Wishlist";
 import Account from "@/pages/Account";
-import Lookbook from "@/pages/Lookbook";
 import { OrdersList, OrderDetail } from "@/pages/Orders";
 import { Login, Register } from "@/pages/Auth";
 import Invoice from "@/pages/Invoice";
@@ -117,7 +116,8 @@ const App = () => {
                   element={<ProductListing mode="search" />}
                 />
                 <Route path="/products/:slug" element={<ProductDetail />} />
-                <Route path="/lookbook" element={<Lookbook />} />
+                {/* The lookbook lives in the homepage Journal section now. */}
+                <Route path="/lookbook" element={<Navigate to="/#lookbook" replace />} />
                 <Route path="/accessories" element={<AccessoriesPage />} />
                 <Route path="/checkout" element={<Checkout />} />
                 <Route

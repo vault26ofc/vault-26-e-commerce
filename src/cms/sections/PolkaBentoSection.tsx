@@ -104,7 +104,7 @@ export default function PolkaBentoSection({ section }: { section?: CMSSection })
             <Drift progress={scrollYProgress} speed={14} className="absolute inset-0">
               <Media src={cfg.lookbook_image} alt="Lookbook" loading="lazy" className="w-full h-full object-cover grayscale" />
             </Drift>
-            <span className="absolute right-4 bottom-4 bg-white text-[#BB0006] font-sans text-[14px] h-10 px-5 flex items-center">{cfg.lookbook_cta}</span>
+            {cfg.lookbook_cta && <span className="absolute right-4 bottom-4 bg-white text-[#BB0006] font-sans text-[14px] h-10 px-5 flex items-center">{cfg.lookbook_cta}</span>}
           </Link>
 
           {productTile(p2, '')}

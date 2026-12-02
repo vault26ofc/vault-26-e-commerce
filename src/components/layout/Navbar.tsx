@@ -8,10 +8,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { inr } from '@/lib/format';
 import { productSearchFilter } from '@/lib/search';
 import { cn } from '@/lib/utils';
+import { LOGO_URL } from '@/lib/brand';
 
 type Suggestion = { id: string; name: string; slug: string; image: string; price: number; brand?: string };
-
-const LOGO_URL = "https://res.cloudinary.com/dsqeawg67/image/upload/v1776861404/WhatsApp_Image_2026-04-21_at_23.40.39-removebg-preview_1_ztvyke.png";
 
 // Fixed creative element in the mega-menu right-bottom grid — intentionally NOT sourced
 // from mega_menu_tabs/groups/links (that schema has no thumbnails column by design; the
@@ -848,22 +847,6 @@ export default function Navbar() {
                   </div>
                 );
               })}
-
-              <Link
-                to="/lookbook"
-                onClick={() => setMobileOpen(false)}
-                className="text-2xl font-serif tracking-tight block uppercase text-[#0F0F0F]"
-              >
-                LOOKBOOK
-              </Link>
-
-              <Link
-                to="/about"
-                onClick={() => setMobileOpen(false)}
-                className="text-2xl font-serif tracking-tight block uppercase text-[#0F0F0F]"
-              >
-                ABOUT
-              </Link>
 
               <div className="pt-6 border-t border-black/10 space-y-4">
                 <button

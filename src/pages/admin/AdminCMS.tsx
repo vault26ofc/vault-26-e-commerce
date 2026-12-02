@@ -757,7 +757,7 @@ export default function AdminCMS() {
           <div className="max-w-2xl space-y-6">
             <div className="flex items-center gap-4 flex-wrap">
               <h2 className="text-lg font-semibold">SEO Settings</h2>
-              <p className="w-full text-xs text-muted-foreground">Page slugs: home, shop, lookbook, accessories, category/&lt;slug&gt;, brand/&lt;slug&gt;, products/&lt;slug&gt;. Empty fields keep the page's built-in text.</p>
+              <p className="w-full text-xs text-muted-foreground">Page slugs: home, shop, accessories, category/&lt;slug&gt;, brand/&lt;slug&gt;, products/&lt;slug&gt;. Empty fields keep the page's built-in text.</p>
               <div className="flex items-center gap-2">
                 <Label className="text-sm whitespace-nowrap">Page slug</Label>
                 <Input

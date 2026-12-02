@@ -7,7 +7,7 @@ export const PAGES: { value: string; label: string }[] = [
   { value: '/', label: 'Home' },
   { value: '/shop', label: 'Shop all' },
   { value: '/accessories', label: 'Accessories' },
-  { value: '/lookbook', label: 'Lookbook' },
+  { value: '/lookbook', label: 'Lookbook (Journal section on the homepage)' },
   { value: '/wishlist', label: 'Wishlist' },
   { value: '/account', label: 'My account' },
   { value: '/orders', label: 'My orders' },

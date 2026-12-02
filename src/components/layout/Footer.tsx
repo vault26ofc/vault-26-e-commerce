@@ -57,8 +57,6 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: 'New arrivals', to: '/shop' },
       { label: 'Essentials', to: '/shop' },
       { label: 'Accessories', to: '/accessories' },
-      { label: 'Lookbook', to: '/lookbook' },
-      { label: 'About the brand', to: '/about' },
     ],
   },
   {

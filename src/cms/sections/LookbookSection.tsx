@@ -17,9 +17,10 @@ type Slide = {
 
 /*
  * Polka “space for reading” spread: oversized red title on the left, square
- * black-and-white frames on the right, each linking to the look it shows.
+ * black-and-white frames on the right, each linking to the product it shows.
+ * This is the only lookbook on the site (/lookbook redirects here).
  */
-export default function LookbookSection({ section, isPage = false }: { section?: CMSSection; isPage?: boolean }) {
+export default function LookbookSection({ section }: { section?: CMSSection }) {
   const [slides, setSlides] = useState<Slide[]>([]);
   const heading = section?.config?.heading;
   const subtitle = section?.config?.subtitle;
@@ -34,7 +35,7 @@ export default function LookbookSection({ section, isPage = false }: { section?:
       .then(({ data }) => setSlides((data as unknown as Slide[]) || []), (e) => console.warn('Lookbook slides error:', e));
   }, []);
 
-  const frames = isPage || !slides.length
+  const frames = !slides.length
     ? slides
     : Array.from({ length: 4 }, (_, i) => ({ ...slides[i % slides.length], id: `${slides[i % slides.length].id}-${i}` }));
   const title = (heading || '').replace(/^VAULT 26\s*/i, '') || heading || '';
@@ -50,8 +51,8 @@ export default function LookbookSection({ section, isPage = false }: { section?:
           <p className="font-sans text-[15px] md:text-[16px] leading-relaxed text-[#0F0F0F] mt-6 max-w-[440px]">
             {cfg.body}
           </p>
-          {!isPage && (
-            <Link to={resolveHref(cfg.cta_link, '/lookbook')} className="inline-flex mt-8 h-12 px-8 items-center bg-[#BB0006] text-white font-sans text-[15px] hover:bg-[#AA0001] transition-colors">
+          {cfg.cta_label && (
+            <Link to={resolveHref(cfg.cta_link, '/shop')} className="inline-flex mt-8 h-12 px-8 items-center bg-[#BB0006] text-white font-sans text-[15px] hover:bg-[#AA0001] transition-colors">
               {cfg.cta_label}
             </Link>
           )}
@@ -59,7 +60,21 @@ export default function LookbookSection({ section, isPage = false }: { section?:
 
         <div className="grid grid-cols-2 gap-3 md:gap-4">
           {frames.map((slide, i) => {
-            const href = slide.product_slug ? `/products/${slide.product_slug}` : '/lookbook';
+            const frame = (
+              <>
+                <div className="aspect-square bg-white overflow-hidden">
+                  {slide.media_type === 'video' ? (
+                    <video src={slide.image_url} autoPlay muted loop playsInline className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-700" />
+                  ) : (
+                    <img src={slide.image_url} alt={slide.caption || ''} loading="lazy" className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-700" />
+                  )}
+                </div>
+                <div className="flex items-baseline justify-between gap-3 pt-3">
+                  <p className="font-sans text-[14px] md:text-[15px] text-[#0F0F0F] truncate">{slide.caption || `Look ${i + 1}`}</p>
+                  <span className="font-display font-[800] text-[#BB0006] text-[16px]">{String(i + 1).padStart(2, '0')}</span>
+                </div>
+              </>
+            );
             return (
               <motion.div
                 key={slide.id}
@@ -69,19 +84,10 @@ export default function LookbookSection({ section, isPage = false }: { section?:
                 transition={{ duration: 0.7, delay: (i % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
                 className={i % 2 === 1 ? 'md:mt-16' : undefined}
               >
-                <Link to={href} className="group block">
-                  <div className="aspect-square bg-white overflow-hidden">
-                    {slide.media_type === 'video' ? (
-                      <video src={slide.image_url} autoPlay muted loop playsInline className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-700" />
-                    ) : (
-                      <img src={slide.image_url} alt={slide.caption || ''} loading="lazy" className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-[1.03] transition-all duration-700" />
-                    )}
-                  </div>
-                  <div className="flex items-baseline justify-between gap-3 pt-3">
-                    <p className="font-sans text-[14px] md:text-[15px] text-[#0F0F0F] truncate">{slide.caption || `Look ${i + 1}`}</p>
-                    <span className="font-display font-[800] text-[#BB0006] text-[16px]">{String(i + 1).padStart(2, '0')}</span>
-                  </div>
-                </Link>
+                {/* A photo without a product has nowhere to go, so it isn't a link. */}
+                {slide.product_slug
+                  ? <Link to={`/products/${slide.product_slug}`} className="group block">{frame}</Link>
+                  : <div className="group block">{frame}</div>}
               </motion.div>
             );
           })}

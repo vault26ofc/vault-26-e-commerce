@@ -32,3 +32,9 @@ describe('brand links', () => {
     expect(externalUrl('youtube.com/@v')).toBe('https://youtube.com/@v');
   });
 });
+
+describe('PAGES', () => {
+  it('tells the admin that "Lookbook" now opens the homepage Journal section', () => {
+    expect(PAGES.find((p) => p.value === '/lookbook')?.label).toBe('Lookbook (Journal section on the homepage)');
+  });
+});
