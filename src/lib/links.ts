@@ -13,7 +13,18 @@ export const PAGES: { value: string; label: string }[] = [
   { value: '/orders', label: 'My orders' },
 ];
 
+/**
+ * Pages that live inside another page now. /lookbook redirects to the homepage Journal section;
+ * linking there directly lets an in-app tap scroll the homepage instead of rebuilding it.
+ */
+const MOVED: Record<string, string> = { '/lookbook': '/#lookbook' };
+
 export function resolveHref(v: LinkValue, fallback = '/'): string {
+  const href = pickedHref(v, fallback);
+  return MOVED[href] ?? href;
+}
+
+function pickedHref(v: LinkValue, fallback: string): string {
   if (!v) return fallback;
   if (typeof v === 'string') return v || fallback;
   if (!v.value) return fallback;

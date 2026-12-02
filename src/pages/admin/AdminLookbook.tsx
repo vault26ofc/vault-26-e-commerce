@@ -91,7 +91,7 @@ export default function AdminLookbook() {
     <div>
       <h1 className="font-display text-2xl md:text-3xl mb-2">Lookbook</h1>
       <p className="text-sm text-muted-foreground mb-6 max-w-2xl">
-        Photo/video slides shown on the homepage lookbook section and the full /lookbook page.
+        Photo/video slides for the homepage Journal section. It shows the first 4 active slides, in this order.
       </p>
 
       <div className="border border-border max-w-2xl">

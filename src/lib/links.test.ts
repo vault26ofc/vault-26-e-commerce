@@ -5,7 +5,11 @@ describe('resolveHref', () => {
   it('maps picked targets to storefront routes', () => {
     expect(resolveHref({ type: 'product', value: 'linen-shirt' })).toBe('/products/linen-shirt');
     expect(resolveHref({ type: 'category', value: 'shirts' })).toBe('/category/shirts');
-    expect(resolveHref({ type: 'page', value: '/lookbook' })).toBe('/lookbook');
+  });
+  it('sends Lookbook links straight to the Journal section, so an in-app tap scrolls instead of reloading the page', () => {
+    expect(resolveHref({ type: 'page', value: '/lookbook' })).toBe('/#lookbook');
+    expect(resolveHref('/lookbook')).toBe('/#lookbook');
+    expect(resolveHref(undefined, '/lookbook')).toBe('/#lookbook');
   });
   it('keeps legacy typed links working', () => expect(resolveHref('/shop')).toBe('/shop'));
   it('falls back when nothing is set', () => {

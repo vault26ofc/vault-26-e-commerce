@@ -20,9 +20,9 @@ describe('PolkaBentoSection wide tile', () => {
     expect(wideTile().querySelector('span')).toBeNull();
   });
 
-  it('shows the button when it has text, and the tile leads to /lookbook (the Journal section)', () => {
+  it('shows the button when it has text, and the tile leads straight to the Journal section (/#lookbook)', () => {
     render(<MemoryRouter><PolkaBentoSection section={section({ lookbook_image: 'w.jpg', lookbook_cta: 'Open the lookbook' })} /></MemoryRouter>);
     expect(wideTile()).toHaveTextContent('Open the lookbook');
-    expect(wideTile()).toHaveAttribute('href', '/lookbook');
+    expect(wideTile()).toHaveAttribute('href', '/#lookbook');
   });
 });

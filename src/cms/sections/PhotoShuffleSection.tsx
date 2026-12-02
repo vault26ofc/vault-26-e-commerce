@@ -58,7 +58,8 @@ export default function PhotoShuffleSection({ section }: { section?: CMSSection 
   }, []);
 
   return (
-    <section className="relative bg-[#0F0F0F] overflow-hidden">
+    // overflow-anchor: none — the browser must never anchor the page to a tile: every swap would drag the page along.
+    <section className="relative bg-[#0F0F0F] overflow-hidden [overflow-anchor:none]">
       <TornEdge color="#FFFFFF" position="top" seed={61} />
       <div className="grid md:grid-cols-[1.25fr_1fr] min-h-[560px] md:min-h-[min(46vw,720px)]">
         {/* Shuffling grid */}
