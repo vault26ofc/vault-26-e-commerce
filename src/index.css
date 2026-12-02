@@ -114,6 +114,11 @@
   html.store-no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
+  /* While a /#lookbook or /#section-<id> arrival follows its target (useScrollToSectionHash). */
+  html.scroll-anchor-off {
+    overflow-anchor: none;
+  }
 }
 
 @layer utilities {

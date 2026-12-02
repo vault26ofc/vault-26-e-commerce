@@ -42,12 +42,32 @@ describe('useScrollToSectionHash', () => {
     expect(jumps).toHaveBeenCalledTimes(1);
   });
 
-  it('stops following after 10 seconds', () => {
+  it('keeps following for up to 30 seconds while the live page loads', () => {
     vi.useFakeTimers();
     renderHook(() => useScrollToSectionHash(sections));
-    vi.advanceTimersByTime(10_000);
+    vi.advanceTimersByTime(29_000);
     resize();
-    expect(jumps).toHaveBeenCalledTimes(1);
+    expect(jumps).toHaveBeenCalledTimes(2);
+    vi.advanceTimersByTime(1_000);
+    resize();
+    expect(jumps).toHaveBeenCalledTimes(2);
+  });
+
+  it('turns browser scroll anchoring off while following (it drifted the page away from the target)', () => {
+    renderHook(() => useScrollToSectionHash(sections));
+    expect(document.documentElement.classList.contains('scroll-anchor-off')).toBe(true);
+  });
+
+  it('gives scroll anchoring back once the visitor scrolls', () => {
+    renderHook(() => useScrollToSectionHash(sections));
+    window.dispatchEvent(new Event('touchstart'));
+    expect(document.documentElement.classList.contains('scroll-anchor-off')).toBe(false);
+  });
+
+  it('gives scroll anchoring back when leaving the page', () => {
+    const { unmount } = renderHook(() => useScrollToSectionHash(sections));
+    unmount();
+    expect(document.documentElement.classList.contains('scroll-anchor-off')).toBe(false);
   });
 
   it('does nothing when the hash names no section on the page', () => {
